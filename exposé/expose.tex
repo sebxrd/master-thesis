@@ -82,43 +82,32 @@ This thesis address the following research questions:
     \item RQ3: How accurately and efficiently can the proposed approach reconstruct the communication across different RTOS implementations?
 \end{itemize}
 
-\paragraph{RQ1} In order to derive an RTOS-independent communication model, this questions examnes the queue implementations and their usage in chosen RTOSes (FreeRTOS, Zephyr, RIOT).
+\paragraph{RQ1} In order to derive an RTOS-independent communication model, this questions examnes the queue implementations and their usage in chosen RTOSes (FreeRTOS~\cite{freertos_freertos_nodate}, Zephyr~\cite{zephyr_project_zephyr_nodate}, RIOT~\cite{baccelli_riot_2018}).
 The focus is on the semantic properties required to reconstruct the inter-task communication and no the individual implementations.
 First, I will examine the creation and initialization of queue objects and the representation and storage of their handles, how the handles are assigned, copied, and passed between functions.
 Second, the queue operations send and receive are analyzed, including the variants for interrupt service routines (ISRs).
 Third, the association between queue operations and their tasks is examined.
 Therefore, which tasks or ISRs access a specific queue have to be identified.
-Fourth, I will analyze the semantics to differentiate if a value or a pointer is transferred via the queue.
+Fourth, I will analyze the semantics to differentiate if values or references to values are transferred via the queue.
 Finally, using these findings, I derive a common abstraction consisting of queue objects, queue operations, and tasks with the relationships between them.
+The abstraction will define which properties must be recovered by static analysis and provide the mapping from the RTOS APIs to the model.
 
-
-
-
-
-
-
-
-% \paragraph{RQ1} In this question, I will examine the queue implementations and its usage in open-source firmware along four sub-questions.
-% First, are queues used at all, i.e., how are queues created and which send and receive calls, including their ISR variants, occur?
-% Second, where are the queue handles stored?
-% Third, which tasks access which queue via send or receive operations?
-% Fourth, how is data transported through the queue?
-% Is the item copied to the queue (by value) or is the address to the data transported (by pointer)?
-% The answers of these questions determine which information the graph has to contain.
-
-
-\paragraph{RQ2} For analysis, the firmware is lifted to P-code using pypcode~\cite{angr_pypcode}, the Python binding of Ghidra's SLEIGH engine~\cite{nsa_ghidra} which is also used by angr~\cite{shoshitaishvili_sok_2016}.
-Using the lifted code, I recover functions, the control-flow graph, and the call graph.
-Any user-defined tasks are identified using Hestia.
-First, I will analyze calls to the FreeRTOS queue creation functions that initialize the global handles and use them to identify queues.
-Second, send and receive calls are resolved to their queue via the queue handle argument and to a task via the call graph.
-Third, I reconstruct the inter-task data-flow graph.
-For each queue, an edge connects every send call to every receive call.
-Fourth, each queue gets assigned a transfer mode (by value or by pointer).
-The graph shows how the communication flows with tasks and queues as nodes and send and receive as edges.
-When queues have multiple senders and/or receivers, I will examine where over-approximation is acceptable because the order of items cannot be determined.
-An optional application is to use the graph to extend taint propagation across task boundaries.
-
+\paragraph{RQ2} Based on the communication model from RQ1, this question looks into how the entities and relationships can be recovered from the binary.
+The firmware is lifted to P-code using pypcode~\cite{angr_pypcode}, the Python binding of Ghidra's SLEIGH engine~\cite{nsa_ghidra}.
+The lifted code is used for recovering the functions, the control-flow graph, and the call graph.
+To find the user-defined tasks, the framework Hestia~\cite{brinza_hestia_2026} is used.
+These already existing tools provide the foundation for analysis and the focus of this thesis is on reconstructing the queue-based communication.
+The main challenge is to resolve queue identities across the firmware as queue handles can be stored in different memory locations, passed between functions, or accessed through ids or wrapper functions.
+Due to complexity of statically identifying locally created queues that are not assigned to a globally known memory location, the focus is on global queue handles.
+Hence, the analysis must identify code locations where queues are instantiated to know where the handle is stored and track where the queue handle location is accessed.
+Moreover, the send and receive operations must to be identified by the analysis and further associated with the referenced queue handle and the task from which the queue operation is executed.
+This can also lead to ambiguity if more than one sender or receiver to a queue exists.
+A communication graph can be constructed with these associations that contains tasks and queue objects as nodes.
+The queue operations send and receive build the relations between these nodes and allow to derive which task executes which operation and which queue object is used for this operation.
+For each queue object, the analysis derives send-to-receive relationships between all identified send and receive code locations.
+These send-to-receive relations represent a \enquote{may-communicate-with} relation because if multiple receiver exist, it cannot be statically determined if all receiving tasks actually process data from the queue.
+Furthermore, the analysis classifies the transfer semantics of each queue, allowing to distinguish between values or references being transferred where this can be determined.
+If this is not distinguishable, the transfer semantics are explicitly marked as ambiguous.
 
 \paragraph{RQ3} To evaluate this approach, I will build a dataset of FreeRTOS firmware.
 This dataset consists of self-written examples with and without queues, the available FreeRTOS examples, and a case study on the CrazyFlie firmware by Bitcraze which is real-world drone firmware.

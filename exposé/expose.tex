@@ -33,19 +33,17 @@ With the ever growing number of connected Internet of Things (IoT) devices which
 IoT devices range from smart light bulbs or smart thermostats over sensors in modern cars to medical appliances.
 As IoT devices are getting increasingly integrated into everyday life, lawmakers are also beginning to establish a legal framework like the Cyber Resilience Act (CRA) in the European Union to ensure greater security in the IoT sector~\cite{european_union_regulation_2024}.
 %
-\noindent IoT devices are often resource-constrained microcontrollers which run low-level, device-specific software, compiled into a single binary that contains all the program logic.
-The custom program logic by the device vendor may be implemented as tasks in a real-time operating system (RTOS) which can use queues for inter-task communication~\cite{qasem_automatic_2021}.
-Queues are therefore points at which data crosses the task boundaries with an indirect information-flow connecting the two in the code.
-For example, if a network task receives untrusted data, it puts the data into a queue from which the processing task retrieves it and must validate it before any further processing. \\
+\noindent IoT devices are often resource-constrained microcontrollers which run low-level, device-specific software, compiled into a single binary that contains the custom application logic and the real-time operating system (RTOS).
+The vendor's program logic is typically implemented as tasks which communicate through RTOS primitives such as message queues~\cite{qasem_automatic_2021}.
+Queues are therefore points at which data crosses the task boundaries.
+For example, if a network task receives untrusted data, it puts the data into a queue from which a processing task retrieves it and must validate it before any further processing. \\
 
-\noindent This poses a challenge for data-flow analysis since the connection is implicitly established through a shared queue handle.
-Analyses treating queue API calls as library functions lose track of the data at the API boundary if the operations are not properly modelled through summaries.
-The summaries need to capture the data transfer between send and receive operations on the same queue across tasks.
-Otherwise, taint propagation might stop at the send operation, preventing the analysis from recognizing that data received may originate from tainted data sent by another task.
-A sound analysis should conservatively account for possible data dependencies between queue operations.
-It may introduce false positives, if the data-flow relationships cannot be resolved precisely.
-Before any analysis can accurately follow the data through the program, the data-flow itself has to be reconstructed to determine which tasks exchange data via which queues and which send and receive calls are connected.
-Therefore, this thesis focuses on reconstructing queue-based inter-task data-flow in single-binary RTOS firmware.
+\noindent This poses a challenge for binary data-flow analysis since the connection between sender and receiver is only implicitly established through a shared queue handle.
+When an analysis treats queue API calls as library functions, it loses track of the data at the API boundary.
+Before any analysis can follow data across tasks, the information flow has to be reconstructed to determine which tasks exchange data via which queues and which send and receive calls are connected.
+The concepts of tasks and queues exist in all common RTOSes but their APIs differ.
+Therefore, this thesis reconstructs queue-based inter-task communication in single-binary RTOS firmware independently of a specific RTOS, using FreeRTOS, Zephyr, and RIOT as basis for evaluation~\cite{freertos_freertos_nodate}.
+% TODO cite RTOSes
 
 
 \section*{Related Work}
@@ -73,27 +71,40 @@ Nonetheless, Hestia does not analyze which tasks communicate with one another or
 
 \section*{Goals}
 
-Despite this progress, existing approaches do not explicitly address inter-task communication in RTOS firmware.
-Which tasks exchange data is only established implicitly through shared handles, resulting in invisible dependencies between tasks for data-flow analyses.
-This thesis aims to reconstruct this inter-task communication statically for single-binary RTOS firmware.
-It identifies queue objects with their respective handles and associates send and receive calls on the same queue to achieve the connection between the buffers.
-That results in an inter-task communication graph which shows which tasks exchange data via which queues.
-This thesis focuses on FreeRTOS~\cite{freertos_freertos_nodate} and queues as the communication mechanism.
-The graph can serve as foundation for inter-task data-flow analysis, e.g. taint tracking across tasks.
+Current approach do not recover inter-task communication in RTOS firmware.
+Which tasks exchange data is only established implicitly through shared handles, resulting in invisible dependencies between tasks.
+The overall goal of this thesis is to statically reconstruct queue-based inter-task communication in single-binary RTOS firmware, independently of a specific RTOS.
+This thesis address the following research questions:
 
 \begin{itemize}
-    \item RQ1: How is queue-based inter-task communication used in RTOS firmware, and which properties of queues, tasks, and data transfer must be recovered to describe it?
-    \item RQ2: How can queue objects, send and receive calls, and the corresponding tasks be statically identified to build a graph?
-    \item RQ3: How accurately and at what cost can the approach reconstruct inter-task communication on real firmware?
+    \item RQ1: What are the common properties of queue-based inter-task communication across different RTOSes, and how can they be represented independently of a specific RTOS?
+    \item RQ2: How can queue objects, queue operations, and their corresponding tasks be statically identified and related in binary firmware?
+    \item RQ3: How accurately and efficiently can the proposed approach reconstruct the communication across different RTOS implementations?
 \end{itemize}
 
-\paragraph{RQ1} In this question, I will examine the FreeRTOS queue implementation and its usage in open-source firmware along four sub-questions.
-First, are queues used at all, i.e., how are queues created and which send and receive calls, including their ISR variants, occur?
-Second, where are the queue handles stored?
-Third, which tasks access which queue via send or receive operations?
-Fourth, how is data transported through the queue?
-Is the item copied to the queue (by value) or is the address to the data transported (by pointer)?
-The answers of these questions determine which information the graph has to contain.
+\paragraph{RQ1} In order to derive an RTOS-independent communication model, this questions examnes the queue implementations and their usage in chosen RTOSes (FreeRTOS, Zephyr, RIOT).
+The focus is on the semantic properties required to reconstruct the inter-task communication and no the individual implementations.
+First, I will examine the creation and initialization of queue objects and the representation and storage of their handles, how the handles are assigned, copied, and passed between functions.
+Second, the queue operations send and receive are analyzed, including the variants for interrupt service routines (ISRs).
+Third, the association between queue operations and their tasks is examined.
+Therefore, which tasks or ISRs access a specific queue have to be identified.
+Fourth, I will analyze the semantics to differentiate if a value or a pointer is transferred via the queue.
+Finally, using these findings, I derive a common abstraction consisting of queue objects, queue operations, and tasks with the relationships between them.
+
+
+
+
+
+
+
+
+% \paragraph{RQ1} In this question, I will examine the queue implementations and its usage in open-source firmware along four sub-questions.
+% First, are queues used at all, i.e., how are queues created and which send and receive calls, including their ISR variants, occur?
+% Second, where are the queue handles stored?
+% Third, which tasks access which queue via send or receive operations?
+% Fourth, how is data transported through the queue?
+% Is the item copied to the queue (by value) or is the address to the data transported (by pointer)?
+% The answers of these questions determine which information the graph has to contain.
 
 
 \paragraph{RQ2} For analysis, the firmware is lifted to P-code using pypcode~\cite{angr_pypcode}, the Python binding of Ghidra's SLEIGH engine~\cite{nsa_ghidra} which is also used by angr~\cite{shoshitaishvili_sok_2016}.

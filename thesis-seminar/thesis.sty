@@ -1,0 +1,81 @@
+% ---------------------------------------------------------------
+% packages
+% ---------------------------------------------------------------
+\usepackage[breaklinks,hyperindex,colorlinks,anchorcolor=black,citecolor=black,filecolor=black,linkcolor=black,menucolor=black,urlcolor=black,pdftex]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel} % last language given is used (here: english)
+\usepackage{blindtext}
+\usepackage{tikz}
+\usepackage{version}
+\usepackage[tracking=true,kerning=true,spacing=true]{microtype}
+
+\DeclareOption{master}{\excludeversion{seminar}\excludeversion{bachelor}\includeversion{master}\includeversion{thesis}}
+\DeclareOption{bachelor}{\excludeversion{seminar}\includeversion{bachelor}\excludeversion{master}\includeversion{thesis}}
+\DeclareOption{seminar}{\includeversion{seminar}\excludeversion{bachelor}\excludeversion{master}\excludeversion{thesis}}
+\ProcessOptions\relax
+
+% ---------------------------------------------------------------
+% custom section, subsection, subsubsection, and paragraph design
+% ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{titlesec, blindtext, color}
+\definecolor{gray75}{gray}{0.75}
+\titleformat{name=\section}[hang]{\normalfont\bfseries}{}{0pt}{\Large\thesection\quad}
+\titleformat{name=\section, numberless}[hang]{\normalfont\bfseries}{}{0pt}{\Large}
+\titleformat{\subsection}[hang]{\normalfont\bfseries}{}{0pt}{\large\thesubsection\quad}
+\titleformat{name=\subsection, numberless}[hang]{\normalfont\bfseries}{}{0pt}{\large}
+\titleformat{\subsubsection}[hang]{\normalfont\bfseries}{}{0pt}{}[]
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{}{}[.]
+
+% ---------------------------------------------------------------
+% custom chapter design
+% ---------------------------------------------------------------
+% Chapter format
+\newcommand{\hsp}{\hspace{15pt}}
+\titleformat{\chapter}[display]
+{\huge\bfseries\raggedright}
+{}
+{1ex}
+{\thechapter\hsp}
+\titlespacing*{\chapter} {0pt}{40pt}{40pt} 
+
+% Chapter format, numberless
+\titleformat{name=\chapter,numberless}[display]
+{\huge\bfseries\raggedright}
+{}
+{1ex}
+{}
+\titlespacing*{name=\chapter,numberless} {0pt}{40pt}{40pt}
+
+% Chapter format, contents
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\vspace{40pt}\huge\bfseries\raggedright}
+
+
+% ---------------------------------------------------------------
+% custom table of contents design
+% ---------------------------------------------------------------
+\renewcommand{\cftchapfont}{\bfseries} 
+\renewcommand\cftchapafterpnum{\vskip3pt}
+\renewcommand\cftsecafterpnum{\vskip3pt}
+
+
+% ---------------------------------------------------------------
+% format page foot and header
+% ---------------------------------------------------------------
+\usepackage{scrlayer-scrpage}
+\clearmainofpairofpagestyles
+\clearpairofpagestyles
+\automark[section]{chapter}
+\ohead{\pagemark}
+\ihead{\headmark}
+\pagestyle{scrheadings}
+
+% ---------------------------------------------------------------
+% SysSec commands
+% ---------------------------------------------------------------
+
+\newcommand{\SetPrimarySupervisor}[1]{\newcommand{\PrimarySupervisor}{#1}}
+\newcommand{\SetSecondarySupervisor}[1]{\newcommand{\SecondarySupervisor}{#1}}
+\newcommand{\SetAdvisor}[1]{\newcommand{\Advisor}{#1}}

@@ -1,0 +1,49 @@
+\begin{titlepage}
+\makeatletter
+\enlargethispage{3cm}
+
+\begin{tikzpicture}[remember picture,overlay]
+\node[shift={(13cm,-23cm)},opacity=1] {\includegraphics[scale=0.45]{UbiSys-template_thesis-seminar-exposé/thesis-seminar/data/logo/ubisys.pdf}};
+\node[shift={(13cm,1.22cm)},opacity=1] {\includegraphics[scale=1.8]{data/logo/logo}};
+\end{tikzpicture}
+ 
+ \vspace*{10cm}
+\begin{minipage}[b]{1\linewidth}
+  	\hspace{-17.2mm}\includegraphics[scale=1.0]{data/logo/rub_slogan}\\
+   	
+   	\huge{\textbf{\@title}}\\
+   	
+  	\Large{\@author}\\
+	
+	\vspace{4cm}
+    \normalsize{
+    \begin{master}Master's Thesis\@~~--~~\@date\@\\\end{master}
+    \begin{bachelor}Bachelors's Thesis\@~~--~~\@date\@\\\end{bachelor}
+    \begin{seminar}Seminar on Security and Privacy of Ubiquitous Systems\\\@date\@\\\end{seminar}
+  	Chair for Security and Privacy of Ubiquitous Systems\\}
+	\newline
+	\normalsize{
+    \begin{thesis}
+	\begin{tabular}{@{}ll@{}}
+        	1st Supervisor: & \PrimarySupervisor\\
+        	2nd Supervisor: & \SecondarySupervisor\\
+        	\ifdef{\Advisor}{Advisor: & \Advisor\\}{}
+	\end{tabular}
+    \end{thesis}
+    \begin{seminar}
+	\begin{tabular}{@{}ll@{}}
+            Supervisor: & \PrimarySupervisor\\
+	\end{tabular}
+    \end{seminar}
+	}
+\end{minipage}
+
+%% NOTE
+% 1st supervisor is "Erstprüfer" and is usually a senior faculty member
+% 2nd supervisor ("Zweitprüfer") usually is a PhD student
+% Advisor(s) are other persons that helped you guiding through this thesis 
+% (e.g., other PhD students or someone in a company if you are doing an external thesis)
+% If this doesn't apply in your case, remove the entry.
+
+\makeatother
+\end{titlepage}

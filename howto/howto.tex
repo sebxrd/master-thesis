@@ -1,0 +1,397 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[USenglish]{datetime}
+\usepackage{hyperref} % \url command
+%\usepackage{amsmath}
+
+% Load packages ...
+
+% Figures
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{placeins}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{marvosym}
+\usepackage{multirow}
+
+% Math stuff and units
+\usepackage{latexsym,amsmath, amssymb, amsfonts, upgreek}
+\usepackage{siunitx}
+\newcommand{\mathup}{\mathrm}
+
+% Acronyms
+\usepackage[printonlyused]{acronym}
+
+% Enable quotes by \enquote{}
+\usepackage[babel,english=american, german=quotes]{csquotes}
+
+% Necessary for frontpage, allows to create automata and fancy graphics
+\usepackage{tikz}
+
+% Source code listings
+\definecolor{colKeys}{rgb}{0,0,1}
+\definecolor{colIdentifier}{rgb}{0,0,0}
+\definecolor{colComments}{rgb}{1,0,0}
+\definecolor{colString}{rgb}{0,0.5,0}
+
+\usepackage{listings}
+\lstset{%
+    float=hbp,%
+    basicstyle=\ttfamily\scriptsize, %
+    identifierstyle=\color{colIdentifier}, %
+    keywordstyle=\color{colKeys}, %
+    stringstyle=\color{colString}, %
+    commentstyle=\color{colComments}, %
+    columns=flexible, %
+    tabsize=2, %
+    frame=single, %
+    extendedchars=true, %
+    showspaces=false, %
+    showstringspaces=false, %
+    numberstyle=\tiny, %
+    breaklines=true, %
+    backgroundcolor=, %
+    breakautoindent=true, %
+    captionpos=b%
+}
+
+% Algorithms
+\usepackage[ruled, vlined, linesnumbered,algosection,algo2e]{algorithm2e}
+
+%commenting out text
+\usepackage{comment}
+
+% Format page foot and header
+\usepackage{scrlayer-scrpage}
+\clearmainofpairofpagestyles
+\clearpairofpagestyles
+\ohead{\pagemark}
+\ihead{\headmark}
+\pagestyle{scrheadings}
+
+%% use some standards for mathematical expressions:
+\newcommand{\red}{{\rm red}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newenvironment{example}{\begin{quote}{\bf Example:}}{\end{quote}}
+
+\bibliographystyle{plain}
+
+\title{How To Write Your Thesis}
+\date{}
+
+
+\begin{document}
+ 
+\maketitle
+
+\begin{comment}
+The following is an overview of important steps in your thesis. We recommend you read them with care!
+
+\section{Registration}
+\textbf{About:} How to register a thesis.
+
+This section is about the registration workflow. You are ready to begin the process as soon as you are familiar with the topic of your thesis \emph{and} you finished the Exposé of your work. You will find a quick overview here and some more details in the following.
+
+\begin{enumerate}
+	\item \textbf{Understand the topic.} Read some papers, have a look at required tools, setup a framework, etc. Familiarize with your topic or find out that this is not the best choice for you. It's fine if you don't want to go ahead with a topic, but please inform your supervisor.
+	\item \textbf{Write the Exposé.} Write one to two pages about the topic. The Exposé includes the full story beginning with the context of the work and a motivation. It has a quick overview of other works in this context, and it should clarify the steps you plan to do for your work. Add up to three proposals for a title. Send the Exposé to your supervisor.
+	\item \textbf{Examination office.} If the Exposé is approved by Prof. Moonsamy, get the title you and your supervisors agreed on and visit the examination office to register the thesis. They will send the registration document to us.
+	\item \textbf{Wait.} We will sign the papers and send them back to the examination office. This may take up to two weeks. Plan accordingly or inform your supervisor if you need to match specific deadlines.
+	\item \textbf{Sign.} Go to the examination office and officially begin your thesis. From this day on you have three (Bachelor) or six (Master) months to work on your thesis. This includes the full process until the thesis submission.
+\end{enumerate}
+
+It is important to coordinate all these steps with your supervisors. You cannot start the thesis on your own.
+
+\section{Writing the Thesis}
+\textbf{About:} What happens while you write the thesis.
+
+While you write your thesis, you attend a Kolloquium (Bachelor-Master-Seminar) to hear other thesis talks and present the progress of your work. This has nothing to do with the seminar work (Seminararbeit). The Bachelor-Master-Seminar is \textbf{mandatory} for all Bachelor and Master students. Over the course of your thesis, you will perform the following presentations:
+
+\begin{itemize}
+\item Introduction (5 Min.): Motivation, topic, goals
+\item (Master-only) Intermediate (5 Min.): progress, next steps, first conclusions
+\item Final (20 Min. + Discussions): Full presentation on your finished thesis
+\end{itemize}
+
+Please coordinate the final presentation with your supervisor and the PhD student organizing the Bachelor-Master-Seminar (currently Merlin Chlosta), as this talk will be part of your final grade.
+
+The slides of the respective presentations must be sent as PDF files to syssec+diplsem@rub.de and merlin.chlosta@rub.de at least one day before the seminar to ensure that the seminar runs smoothly. After registration, students should also receive monthly information e-mails about the seminar. Once an announcement with the date of the next seminar and a few days before an info mail with information about the final presentations.
+If you don not receive any mails please talk to your supervisor.
+
+\section{Finishing your Thesis}
+\textbf{About:} The end is near. What happens now?
+
+\begin{itemize}
+\item (1) Tell your supervisor that you believe you are done.
+\item Send your thesis to your supervisor. They will have a look at it and provide feedback. If there's nothing to improve, continue with (2).
+\item Correct your mistakes then go to (1). This might take a couple of iterations. Starting this process two weeks before your deadline is \emph{not} enough!
+\item (2) Go to the examination office with \emph{any} printout of your thesis, just make sure you signed the statutory declaration and the rest of your printout looks like a thesis. Do not worry, they won't have a look at it and do not want to keep it. They just check if the title on the registration paper matches the title on the frontpage of your thesis. In addition to that, they will check if you signed the declaration. This step might differ (for example, due to Covid19): Please make sure to read the latest information on the examination office's website to know how to submit your thesis.
+\item Pass one copy of your thesis to the secretary and one to your supervisor, keep the last for yourself.
+\item Await your rating and be happy that you made it. If necessary, it is possible to receive an attestation, that you already passed your thesis with at least $50 \%$. Please contact your supervisor if you need such an attestation.
+\end{itemize}
+
+\section{Duties and Agreements}
+
+To successfully write your thesis, you should definitely respect some rules. They are explained in the following sections.
+
+\section{Rules for Students}
+At the beginning of your thesis, estimate the complexity of the work you are going to have. Take into account that you will have problems with certain aspects of your thesis that will consume a lot of time. Consider times for recreation and delays you can not influence, for instance, asking your supervisor, waiting for orders to be shipped, complex problems during the implementation phase, and so on~\dots
+
+For some students it is a good idea to agree upon a rough plan (with their supervisor) on how to make progress on their thesis and what goals to achieve. Milestones might help to control your progress. If you fail to meet a milestone in time, contact your supervisor on why this happened or when to expect it to be fulfilled.
+
+If you have a problem, try to solve it on your own twice over. Some things just take time. In case you fail to solve it on your own, write an email to your supervisor and tell him about your problem and what you did to solve it. Make an appointment if necessary. Please do not jump right into his office, supervisors have other stuff to do, too.
+
+For quotations, either use ``quotation'' or \enquote{quotation}. For some words, you should use a tilde to link them, for example, when referring to Chapter~\ref{chap:conclusion} you should use it. This prevents words from being separated by a line break or some other rare circumstances. Use BibTeX within your thesis and learn the different citation options~\cite{Xie:2008:SBS,Newsome:05:DTA}. 
+
+One last piece of advice. Do not try to attend courses in parallel to your thesis. You should take this seriously and not think that writing a thesis is done quickly.
+
+\end{comment}
+
+\section{Hints on Typesetting}
+To get this template running, you need at least
+
+\begin{itemize}
+\item either TeXLive
+\item or MikTeX
+\item \url{www.overleaf.com} works fine, too.
+\end{itemize}
+
+In case the template does not work for you, try the other options. As a last resort, contact your supervisor.
+
+\textbf{Make sure to take regular backups and use a versioning system (e.g., git) for your work.} Ask your supervisor, we can provide you with access to Gitlab such that your thesis is backed up on RUB servers.
+
+\section{Structuring Text, English Hints}
+Another text about the following sections \dots
+
+\subsection{Text }
+Always try to structure your text in a manner that makes sense. Either use indentations, itemize or enumeration environments.
+
+This sentence will have an indentation at the beginning. Now an enumeration starts:
+
+\begin{enumerate}
+\item One.
+\item Two.
+\item Three.
+\end{enumerate}
+
+\noindent Sometimes you do not want an indentation. Use the \texttt{noindent} command in such a case.
+
+\paragraph{One} Is the first number. 
+
+\paragraph{Two} Is the second number.
+
+\subsection{English Hints}
+
+\begin{itemize}
+\item Use an active voice and avoid using passive wherever possible.
+\item \emph{Always} use the present tense (especially when you refer to content that occurs later in your text). For example:
+	\begin{itemize}
+	\item \emph{wrong}: The next chapter \emph{will} explain \dots
+	\item \emph{correct}: The next chapter explains \dots
+	\end{itemize}
+\item Either use American English or British English, but do not mix (e.\,g. summarize vs. summarise, analyze vs. analyse, \dots). American English is preferred.
+\item Do not use filler words.
+	\begin{itemize}
+	\item omit: \enquote{some kind of} and others \dots
+	\end{itemize}
+\item Never use a comma before \enquote{that}.
+\item For enumerations, always use a comma before \enquote{and}: \enquote{\dots module 1, module 2, and module 3.} (Oxford comma).
+\item References always start with a capital letter: \enquote{As can be seen in \textbf{F}igure~\ref{fig:emseclogo}}.
+\item The title of your thesis is capitalized except for words like and, or, with, the, a \dots
+\item \emph{Always} address the reader using the third person: \enquote{As one can see from \dots} and not \enquote{As you can see \dots}.
+\item All tables, figures have to be explained very briefly in the text itself.
+\item Always use correct quantifications:
+	\begin{itemize}
+	\item \emph{wrong}: \dots a small amount of runs \dots
+	\item \emph{correct}: \dots at most three runs \dots
+	\end{itemize}
+\item Never use \enquote{I}. Use \enquote{we} (even if you are a single author).
+\item Read \emph{The Elements of Style} by William Strunk, Jr., which is for example available at \url{http://www.crockford.com/wrrrld/style.html}. The (short) book provides an overview of typical errors and helps you to significantly improve your English.
+\end{itemize}
+
+\subsection{General Hints}
+\begin{itemize}
+ \item A new passage is introduced between these text blocks with an empty line. \textbf{NEVER} use a \verb|\newline| or \verb|\\| at the end of the block. \LaTeX will automatically typeset the next block and will add an empty line or indent the next line.
+ \item Use non-breaking small space for some abbreviation
+ \begin{itemize}
+ \item e.\,g.,
+ \item i.\,e.,
+ \end{itemize}
+ \item Use a non-breaking space just before references, parentheses and so which shall not begin at the beginning of a new line. This sentence will not break~here~(and~here).
+ \item Did you notice the overfull horizontal box (hbox)? You should avoid these! Underfull boxes are not that bad. But only fix them when most of the section, paragraph etc is ready. Otherwise you have to fix them more than once. You can tell \LaTeX\ when to break a word if it does not do it correctly. Just put a \textbackslash- at the corresponding position in the world. Vertical overfull boxes (vbox) occur if the document uses \verb|\flushbottom| instead of \verb|\raggedbottom|. That way, \LaTeX\ ensures that each page ends with the last sentence in the last line (except for the final line in a section). To enforce this, \LaTeX\ sometimes has to add extra vertical space between, e.\,g., paragraphs. Overfull vertical boxes are hard to fix, as additional content needs to be added or even has to be removed sometimes. Keep in mind that any changes to the type area (Satzspiegel) might produce many additional over- or underfull boxes (and of course it will fix other boxes).
+ \item Read \url{ftp://ftp.dante.de/tex-archive/info/german/l2tabu/l2tabu.pdf}.
+ \item You can find many more good information at \url{http://www.dante.de/CTAN/info/lshort/german/l2kurz.pdf}
+ \item The KomaScript guide is very useful: \url{ftp://ftp.dante.de/pub/tex/macros/latex/contrib/koma-script/scrguide.pdf}
+\end{itemize}
+
+
+\section{Formulas, Figures, Tables, Definitions}
+
+\subsection{Formulas}
+
+Define abbreviations with the \verb+\acro{...}+ command, use them in the text mostly with \verb+\ac{...}+. (Yes, in this example there are still a lot of wrong abbreviations. Make it better :)
+
+So, testing abbreviations the \ac{AES} is written in different form. Lets see, when using the \ac{AES} again, what will happen.
+
+Using the method shown in Table~XX for all three functions yields.
+\begin{align}
+f_a^4 &= \mathrm{\texttt{0x2C79}} = \mathrm{abc} + \mathrm{ac} + \mathrm{ad} + \mathrm{bc} + \mathrm{a} + \mathrm{b} + \mathrm{d} + \mathrm{1} \\
+f_b^4 &= \mathrm{\texttt{0x6671}} = \mathrm{abd} + \mathrm{acd} + \mathrm{bcd} + \mathrm{ab} + \mathrm{ac} + \mathrm{bc} + \mathrm{a} + \mathrm{b} + \mathrm{d} + \mathrm{1}\\
+\begin{split}
+f_c^5 &= \mathrm{\texttt{0x7907287B}} = \mathrm{cde} + \mathrm{abde} + \mathrm{ade} + \mathrm{de} + \mathrm{abce} + \mathrm{bce} + \mathrm{ce} + \mathrm{be} + \mathrm{bcd}\\
+&\hspace{2.75cm}+ \mathrm{acd} +\mathrm{bd} + \mathrm{d} + \mathrm{bc} + \mathrm{ab} + \mathrm{b} + \mathrm{1}
+\end{split}
+\end{align}
+
+When typesetting formulas, pay special notice on constants, variables, and units:
+
+ \begin{align}
+  \mathcal{F}_{\omega}\{x(t)\} = \int^{\infty}_{-\infty} x(t) \;\mathrm{e}^{-\mathrm{j} \omega t}\,\mathrm{d}t
+  \tag{Fourier-Transformation} %optional
+  \end{align}
+  
+The use of constants, variables and units is explained by \enquote{Rohde \& Schwarz} in their famous document \enquote{Der korrekte Umgang mit Gr\"{o}\ss{}en, Einheiten und Gleichungen}~\cite{msc:correctuse}. These rules are in compliance with ISO-31. Consequently, always typeset the following in italics:
+
+\begin{itemize}
+\item Variables like $k$, $x$, \dots
+\item Functions like $f(x)$,\dots
+\item Physical constants like $c_0$, \dots
+\item Indices that are variables or physical units, like $a_{i, j}$ or $c_V$.
+\end{itemize}
+
+Always typeset the following upright:
+
+\begin{itemize}
+\item Functions with fixed name like $\sin(x)$ or $\Gamma (x)$.
+\item Mathematical constants like $\uppi$, $\mathrm{i}$ or $\mathrm{e}$.
+\item Units and their prefixes, like $\lambda = 0.56\,\upmu\mathrm{m}$, alternatively $\lambda = \SI{0.56}{\micro m}$.
+\item Indices that represent names or identifiers, like $x_\mathrm{max}$ or $\mu_\mathrm B$.
+\end{itemize}
+  
+In case it is necessary to make heavy use of user defined functions, one should use \texttt{\textbackslash\/DeclareMathOperator} to define the corresponding function. Finally, a good example how it should \emph{not} look like.
+
+\[
+Throughput = 30 mbit/s
+\]
+
+In case you need some extra symbols: \url{http://mirror.ctan.org/info/symbols/comprehensive/symbols-a4.pdf}
+
+\subsection{Figures}
+
+Figures and tables are important to explain things. Here are some rules that apply, when using figures:
+
+\begin{itemize}
+\item Whenever possible use vector graphics (eps, pdf, svg, \ldots) instead of bitmap graphics (jpg, gif, \ldots).
+\item All figures should have the same font and size (do not scale them or the size will change) and ``style'' (line strength, arrow heads, \ldots).
+\item \textbf{Always} try to use your own figures, so you do not run into copyright problems and it is easier for us, to reuse these figures for papers. You might want to have a look at these tools to create your own figures:
+	\begin{itemize}
+	\item Windows: MS Visio (available via MSDNAA), Graphviz, Gnuplot \dots
+	\item Linux: xfig/jfig, IPE, Graphviz, Gnuplot \dots
+	\item Mac: IPE, Graphviz, Gnuplot, OmniGraffle (commercial, academic licensing available) \dots
+	\end{itemize}
+\item Remember that figure captions are \emph{below} the figure.
+\end{itemize}
+
+
+\subsection{Tables}
+
+There are many possibilities on how to create and include tables. From a typographic point of view, \textit{one should avoid any vertical lines}, cf. Table~\ref{tab1}.
+
+
+\begin{table}[htbp]
+	\centering
+	%\begin{minipage}{\textwidth} % only needed for footnotes, otherwise footnotes will not appear
+	%\renewcommand{\footnoterule}{}
+ 	%\renewcommand{\thefootnote}{\alph{footnote}}
+	\centering
+	\caption[This is the short caption for the \textit{List of Tables}.]{Captions for tables are \emph{always above} the table and give a short but informative description of the table. Always use full sentences here and end them with a full stop.}
+	\label{tab1}
+	\begin{tabular}{@{}lccc@{}} \toprule
+	& & \multicolumn{2}{c}{Component}\\
+	\cmidrule{3-4}
+	Amount\footnote{This is a footnote inside a table, you need a minipage for this to work.} & Price & Description & Role \\
+	\midrule
+	23 & 1.234 \$ & good stuff & important\\
+	\midrule
+	multirow example & \multirow{2}{*}{x} & \multirow{2}{*}{y} & \multirow{2}{*}{XXX} \\
+	the other row & & &\\
+	\midrule
+	42 & 43.123,13\footnote{This is another footnote inside a table.} & good stuff & important\\
+	\bottomrule
+	\end{tabular}
+	%\end{minipage}
+\end{table}
+
+
+\subsection{Definitions}
+
+This is a definition. You can of course make a reference to it~\ref{def1}.
+
+\begin{definition}[A name]\label{def1}
+ A really good definition. 
+\end{definition}
+
+
+\section{Listings, Algorithms}
+
+\subsection{Listings}
+For source code listings, three options are available:
+\begin{itemize}
+\item the \texttt{verbatim} environment,
+\item the \texttt{listings} package,
+\item and the \texttt{minted} package (preferred).
+\end{itemize}
+
+The verbatim environment is the most simple environment and not suited for large code listings (due to different limitations). Only use it for single
+
+\begin{verbatim}
+$ important shell commands
+\end{verbatim}
+
+Otherwise, either use the \texttt{listings} or \texttt{minted} (preferred) packages.  Note that you should \emph{not} include code in your thesis besides small snippets that are really needed. You should thoroughly document your code using comments and submit it alongside your thesis (zipped). Please ask your supervisor for additional rules (e.\,g. which repository system to use, etc.). Regularly commit your changes and backup your data!
+
+\subsection{Algorithms}
+
+For many theses, typesetting algorithms is necessary. There are at least four packages available that allow easy typesetting of algorithms.
+
+\begin{itemize}
+\item \texttt{program} offering the environment \texttt{program}.
+\item \texttt{algorithm} offering the environment \texttt{algorithm}.
+\item \texttt{algorithmic} offering the environment \texttt{algorithmic}.
+	\begin{itemize}
+	\item This package sometimes has compatibility problems with \texttt{hyperref}.
+	\end{itemize}
+\item \texttt{algorithm2e} either offering the environment \texttt{algorithm} or \texttt{algorithm2e}.
+\end{itemize}
+
+Students are advised to use only \emph{one} of these packages and not mix them. The author of this template suggests to use the package \texttt{algorithm2e} with the option \texttt{algo2e}. This prevents conflicts with other packages, just in case it is ever required to mix \texttt{algorithm} or \texttt{algorithmic} with \texttt{algorithm2e}.
+
+\begin{algorithm2e} 
+\KwData{unsorted array $A[1 \ldots n]$}
+\KwResult{array $A[1 \ldots n]$ with $A[1] \leq A[2] \leq \ldots \leq A[n]$}
+\caption{\textsc{Insertion-Sort}}
+
+\Begin{ 
+\For{$j \leftarrow 2$ \KwTo $\mathrm{length}[A]$}{
+$key \leftarrow A[j]$\;
+\tcc{Insert $A[j]$ into the sorted sequence $A[1 \ldots j -1]$}
+$i \leftarrow j - 1$\;
+\While{$i > 0$ \KwSty{and} $A[i] > key$}{\;
+$A[i+1] \leftarrow A[i]$\;
+$i \leftarrow i-1$
+}
+$A[i+1] \leftarrow key$
+} 
+}
+\end{algorithm2e}
+
+\end{document}

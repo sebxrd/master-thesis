@@ -1,0 +1,134 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[USenglish]{datetime}
+
+\bibliographystyle{plain}
+\usepackage[breaklinks,hyperindex,colorlinks,anchorcolor=black,citecolor=black,filecolor=black,linkcolor=black,menucolor=black,urlcolor=black,pdftex]{hyperref}
+
+% Adapt the following to your needs
+\title{Exposé for Master Thesis}
+\subtitle{Beyond Task Boundaries: Static Reconstruction of Queue-Based Communication in RTOS-Based Firmware}
+\author{Daniel Sebastian Hollweg}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Supervision}
+
+\begin{tabular}{ll}
+First supervisor: & Prof. Dr. Veelasha Moonsamy\\
+Second supervisor: & M. Sc. Philipp Mackensen\\
+% for example, if you write an external thesis, your company probably has an advisor looking out for you
+% Advisor:      & Other persons - comment out if not needed \\
+\end{tabular}
+
+
+\section*{Motivation}
+
+With the ever growing number of connected Internet of Things (IoT) devices which are expected to surpass 40 billion devices by 2034 globally, it becomes increasingly important that these devices are secure~\cite{statista_iot_2025}.
+IoT devices range from smart light bulbs or smart thermostats over sensors in modern cars to medical appliances.
+As IoT devices are getting increasingly integrated into everyday life, lawmakers are also beginning to establish a legal framework like the Cyber Resilience Act (CRA) in the European Union to ensure greater security in the IoT sector~\cite{european_union_regulation_2024}.
+%
+\noindent IoT devices are often resource-constrained microcontrollers which run low-level, device-specific software, compiled into a single binary that contains all the program logic.
+The custom program logic by the device vendor may be implemented as tasks in a real-time operating system (RTOS) which can use queues for inter-task communication~\cite{qasem_automatic_2021}.
+Queues are therefore points at which data crosses the task boundaries with an indirect information-flow connecting the two in the code.
+For example, if a network task receives untrusted data, it puts the data into a queue from which the processing task retrieves it and must validate it before any further processing. \\
+
+\noindent This poses a challenge for data-flow analysis since the connection is implicitly established through a shared queue handle.
+Analyses treating queue API calls as library functions lose track of the data at the API boundary if the operations are not properly modelled through summaries.
+The summaries need to capture the data transfer between send and receive operations on the same queue across tasks.
+Otherwise, taint propagation might stop at the send operation, preventing the analysis from recognizing that data received may originate from tainted data sent by another task.
+A sound analysis should conservatively account for possible data dependencies between queue operations.
+It may introduce false positives, if the data-flow relationships cannot be resolved precisely.
+Before any analysis can accurately follow the data through the program, the data-flow itself has to be reconstructed to determine which tasks exchange data via which queues and which send and receive calls are connected.
+Therefore, this thesis focuses on reconstructing queue-based inter-task data-flow in single-binary RTOS firmware.
+
+
+\section*{Related Work}
+
+To prevent the exploitation of such devices, numerous approaches have developed static taint analysis frameworks that attempt to trace untrusted input to functions that process this data insecurely. \\
+
+% TODO: warum kann man die nicht auf RTOS firmware anwenden?
+\noindent DTaint~\cite{cheng_dtaint_2018} introduces static taint analysis on firmware to detect taint-style vulnerabilities when the source code is not accessible.
+The paper introduces a bottom-up approach that starts analysis at the vulnerable functions and traces the data flow backwards.
+Furthermore, DTaint identifies pointer aliases and uses symbolic analysis to resolve them.
+However, it focuses solely on Linux-based firmware.
+In EmTaint~\cite{cheng_detecting_2023}, the authors improved their approach for alias analysis using structured symbolic expressions to incorporate load and store operations with their offsets.
+This helps to prevent overapproximation of pointer ranges compared to value-set analysis.
+Even with improved indirect call resolution, EmTaint is only evaluated on Linux-based firmware. \\
+
+\noindent HermeScan~\cite{gao_faster_2024} improved the control-flow graph (CFG) recovery by adding used libraries to the graph, which were identified via shared strings referenced both in the analyzed binary and in the libraries.
+Furthermore, the authors introduced path merging to reduce the amount of possible paths and to reduce the computational power required.
+However, HermeScan targets multi-binary Linux-based firmware built around libc abstractions, shared strings to detect data flow between binaries and does not explicitly model RTOS primitives such as queues. \\
+
+\noindent Lumina~\cite{brinza_lumina_2025} introduces static tracking of data flow across functions in RTOS-based firmware within a user-defined task.
+It does not model the data flow between different tasks through RTOS communication primitives such as queues.
+Hestia~\cite{brinza_hestia_2026} proposes a framework to automatically identify user-defined tasks in RTOS-based firmware, allowing for targeted security analysis of these tasks.
+Nonetheless, Hestia does not analyze which tasks communicate with one another or perform data-flow analysis.
+
+
+\section*{Goals}
+
+Despite this progress, existing approaches do not explicitly address inter-task communication in RTOS firmware.
+Which tasks exchange data is only established implicitly through shared handles, resulting in invisible dependencies between tasks for data-flow analyses.
+This thesis aims to reconstruct this inter-task communication statically for single-binary RTOS firmware.
+It identifies queue objects with their respective handles and associates send and receive calls on the same queue to achieve the connection between the buffers.
+That results in an inter-task communication graph which shows which tasks exchange data via which queues.
+This thesis focuses on FreeRTOS~\cite{freertos_freertos_nodate} and queues as the communication mechanism.
+The graph can serve as foundation for inter-task data-flow analysis, e.g. taint tracking across tasks.
+
+\begin{itemize}
+    \item RQ1: How is queue-based inter-task communication used in RTOS firmware, and which properties of queues, tasks, and data transfer must be recovered to describe it?
+    \item RQ2: How can queue objects, send and receive calls, and the corresponding tasks be statically identified to build a graph?
+    \item RQ3: How accurately and at what cost can the approach reconstruct inter-task communication on real firmware?
+\end{itemize}
+
+\paragraph{RQ1} In this question, I will examine the FreeRTOS queue implementation and its usage in open-source firmware along four sub-questions.
+First, are queues used at all, i.e., how are queues created and which send and receive calls, including their ISR variants, occur?
+Second, where are the queue handles stored?
+Third, which tasks access which queue via send or receive operations?
+Fourth, how is data transported through the queue?
+Is the item copied to the queue (by value) or is the address to the data transported (by pointer)?
+The answers of these questions determine which information the graph has to contain.
+
+
+\paragraph{RQ2} For analysis, the firmware is lifted to P-code using pypcode~\cite{angr_pypcode}, the Python binding of Ghidra's SLEIGH engine~\cite{nsa_ghidra} which is also used by angr~\cite{shoshitaishvili_sok_2016}.
+Using the lifted code, I recover functions, the control-flow graph, and the call graph.
+Any user-defined tasks are identified using Hestia.
+First, I will analyze calls to the FreeRTOS queue creation functions that initialize the global handles and use them to identify queues.
+Second, send and receive calls are resolved to their queue via the queue handle argument and to a task via the call graph.
+Third, I reconstruct the inter-task data-flow graph.
+For each queue, an edge connects every send call to every receive call.
+Fourth, each queue gets assigned a transfer mode (by value or by pointer).
+The graph shows how the communication flows with tasks and queues as nodes and send and receive as edges.
+When queues have multiple senders and/or receivers, I will examine where over-approximation is acceptable because the order of items cannot be determined.
+An optional application is to use the graph to extend taint propagation across task boundaries.
+
+
+\paragraph{RQ3} To evaluate this approach, I will build a dataset of FreeRTOS firmware.
+This dataset consists of self-written examples with and without queues, the available FreeRTOS examples, and a case study on the CrazyFlie firmware by Bitcraze which is real-world drone firmware.
+For all samples, I derive a ground truth of the task-queue-task relations from the source code.
+The examples will be written in C and compiled for ARM Cortex-M.
+I will measure the correctness of the reconstructed graph with precision and recall of queues, send and receive assignments, and send-to-receive data-flow edges.
+Furthermore, I will measure the correctness of the transfer mode classification and the runtime (time and memory usage).
+Finally, I will discuss limitations of the approach, e.g. non-globally defined queues whose handles cannot be resolved statically and other communication mechanisms like semaphores or shared memory.
+The task identification depends on the accuracy of Hestia.
+Optionally, the approach will be transferred to other RTOSes such as Zephyr~\cite{zephyr_project_zephyr_nodate} or RIOT~\cite{baccelli_riot_2018}.
+
+
+\section*{Title proposal}
+
+\begin{itemize}
+    \item Reconstructing Inter-Task Communication in RTOS Firmware via Static Analysis of Queue Operations
+    \item Static Recovery of Inter-Task Communication in FreeRTOS Binaries
+    \item Beyond Task Boundaries: Static Reconstruction of Queue-Based Communication in RTOS-Based Firmware
+\end{itemize}
+
+
+\bibliography{ref.bib}
+
+\end{document}

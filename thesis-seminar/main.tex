@@ -1,0 +1,87 @@
+\documentclass[
+11pt,
+a4paper,
+abstracton,
+numbers=noenddot,
+listof=totoc,
+bibliography=totoc,
+twoside,
+openright,
+cleardoublepage=plain,
+parskip=half+, % comment this out if you do not want an empty half line between paragraphs, but please read the KomaScript Guide and search for parskip (around page 82): ftp://ftp.dante.de/pub/tex/macros/latex/contrib/koma-script/scrguide.pdf
+BCOR=1cm, % Bindekorrektur: Change this accordingly, also read the KomaScript Guide! Make sure you read the guide.
+]{scrreprt}
+
+
+\usepackage[svgnames]{xcolor}
+\usepackage{framed}
+\definecolor{shadecolor}{named}{LightGray}
+
+\usepackage[seminar]{thesis} % Change the argument from 'master' to 'bachelor' or 'seminar' if this is a bachelor/seminar work 
+
+% Adapt the following to your needs
+\author{Your Name}
+\title{Your Title Goes Here}
+%\day=26 \month=03 \year=2022
+\date{\today}
+
+% In case of a thesis, the primary supervisor ("Erstprüfer") will almost always be Dr. Veelasha Moonsamy
+% In case of a seminar paper, the primary supervisor is the PhD student supervising your thesis.
+\SetPrimarySupervisor{Prof.~Dr.~Veelasha Moonsamy}
+
+% Secondary supervisor and advisor are only relevant for a bachelor or master thesis, but not for a seminar paper.
+% 2nd supervisor ("Zweitprüfer") usually is a PhD student or unless told otherwise. 
+% \SetSecondarySupervisor{Jane Doe, M. Sc.}
+
+% Advisor(s) are other persons that helped you guiding through this thesis 
+% (e.g., other PhD students or someone in a company if you are doing an external thesis)
+% If this doesn't apply in your case, remove the Advisor entry.
+% \SetAdvisor{John Doe, Example Corp.}
+
+\begin{document}
+
+%\pagenumbering{roman}
+\input{misc/frontpage}
+\thispagestyle{empty}
+\input{misc/declaration}
+\cleardoublepage
+%\tableofcontents
+%\addtocontents{toc}{\protect\thispagestyle{empty}}
+%\pagenumbering{gobble}
+
+\addtocontents{toc}{\protect\pagestyle{empty}}
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\tableofcontents
+\thispagestyle{empty}
+
+
+\pagenumbering{arabic}
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_related_work}
+\input{sections/04_design}
+\input{sections/05_implementation}
+\input{sections/06_evaluation}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\begin{seminar}
+    \flushbottom
+    \bibliographystyle{alpha}
+    \bibliography{ref}
+\end{seminar}
+
+\appendix
+\input{sections/A_appendix}
+
+\begin{thesis}
+    \flushbottom
+    \bibliographystyle{alpha}
+    \bibliography{ref}
+\end{thesis}
+
+
+
+
+\end{document} 
